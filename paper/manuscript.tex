@@ -1,0 +1,1327 @@
+\ifdefined\XeTeXversion\else\ifdefined\pdfoutput\pdfoutput=1\fi\fi
+\documentclass[11pt]{amsart}
+\usepackage{iftex}
+\usepackage{amssymb,booktabs}
+\ifXeTeX
+  \usepackage[xetex,hidelinks]{hyperref}
+\else
+  \usepackage[hidelinks]{hyperref}
+\fi
+\hypersetup{
+  pdftitle={Direct products of two finite simple groups of prescribed order},
+  pdfauthor={Raditya Muhyidin Wijaya},
+  pdfsubject={Uniform bounds for the multiplicity of a group order},
+  pdfkeywords={finite simple groups, factorials, cyclotomic polynomials, group orders}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\PSp}{\mathrm{PSp}}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\Sz}{\mathrm{Sz}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Products of two finite simple groups]{Direct products of two finite simple groups\\
+of prescribed order}
+\author{Raditya Muhyidin Wijaya}
+\thanks{Independent Researcher. ORCID
+\href{https://orcid.org/0009-0000-7625-6596}{0009-0000-7625-6596}.}
+\date{30 December 2026}
+\subjclass[2020]{Primary 20D05. Secondary 20D06, 20D60, 11A25}
+\keywords{Finite simple group, group order, direct product, factorial,
+cyclotomic polynomial, primitive prime divisor}
+
+\begin{abstract}
+We prove that the number of isomorphism classes of groups of order
+$N$ expressible as a direct product of two finite simple groups is
+bounded independently of $N$. This answers a question of Daniel Sebald. The proof uses the classification of
+finite simple groups. We bound the number of possible defining fields
+of Lie type divisors of a given integer that exceed a fixed positive
+power of that integer. Two primitive prime divisors then control the
+ranks even when the other factor is small. For alternating groups we
+bound the number of representations of an integer as a product of two
+factorials by combining divisibility with integer determinants.
+Independently of classification, we obtain the bound $269$ for
+unordered pairs of numerical orders drawn from primes, alternating
+groups and projective special linear groups of dimension two.
+\end{abstract}
+\maketitle
+
+\section{The multiplicity question}\label{sec:intro}
+
+Sebald~\cite{sebald} calls a direct product of two simple groups
+\emph{2-simple} and asks whether arbitrarily many pairwise
+nonisomorphic finite 2-simple groups can have the same order.
+We include cyclic groups of prime order and allow equal factors.
+Write $R(N)$ for the number of isomorphism classes of such products
+of total order $N$. Equivalently, $R(N)$ counts unordered pairs
+of simple isomorphism classes $[S],[T]$, with repetition, subject to
+$|S|\,|T|=N$. Indeed, isomorphisms of the factors and a possible
+interchange give an isomorphism of products. Conversely, the
+Jordan--H\"older theorem recovers the multiset of simple factors.
+
+\begin{theorem}[Uniform bound using CFSG]\label{thm:main}
+There is an absolute constant $C$ such that for every integer $N\ge1$
+there are at most $C$ pairwise nonisomorphic direct products
+$S\times T$ of finite simple groups with $|S\times T|=N$.
+One may take the constant in \eqref{eq:total}.
+\end{theorem}
+
+Thus the answer to MathOverflow question 386233 is negative.
+The proof uses the classification of finite simple groups (CFSG).
+We state separately a purely arithmetic result. For a prime power
+$q\ge4$ put
+\[
+ P(q)=|\PSL_2(q)|=\frac{q(q^2-1)}{\gcd(2,q-1)}
+\]
+and define the set of numerical orders
+\[
+ \mathcal M=\{p:p\text{ prime}\}\cup\{n!/2:n\ge5\}
+                \cup\{P(q):q\ge4\},
+\]
+where the last set runs over prime powers only.
+
+\begin{theorem}[Restricted orders, without CFSG]\label{thm:menu}
+For every integer $N\ge1$ there are at most $269$ unordered pairs
+$x,y\in\mathcal M$, allowing $x=y$, with $xy=N$.
+\end{theorem}
+
+The second theorem counts numerical pairs. An integer such as
+$60=5!/2=P(4)=P(5)$ enters $\mathcal M$ only once. The bound $269$
+applies only to this set. We do not determine the optimal bound for $R(N)$.
+
+\subsection{What the order can conceal}
+Kohl~\cite{kohl} exhibited the following four products. The last
+row of Table~\ref{tab:kohl} gives two choices since $\Alt_8$ and
+$\PSL_3(4)$ are nonisomorphic groups of order $20160$.
+Here $\Alt_n$ denotes the alternating group and $J_2$ the second
+Janko group.
+
+\begin{table}[htbp]
+\caption{Kohl's examples of total order $3\,657\,830\,400$.}
+\label{tab:kohl}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+$S$ & $T$ & $|S|$ & $|T|$\\
+\midrule
+$\Alt_7$ & $\PSp_6(2)$ & $2\,520$ & $1\,451\,520$\\
+$\PSU_3(3)$ & $J_2$ & $6\,048$ & $604\,800$\\
+$\Alt_8$ or $\PSL_3(4)$ & $\Alt_9$ & $20\,160$ & $181\,440$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Four products also occur at
+\[
+\begin{aligned}
+5\,283\,532\,800
+ &=5\cdot1\,056\,706\,560\\
+ &=20\,160\cdot262\,080=29\,120\cdot181\,440 .
+\end{aligned}
+\]
+The factors here are $C_5$ and $\PSp_4(8)$, either group of order
+$20160$ above and $\PSL_2(64)$, and $\Sz(8)$ and $\Alt_9$.
+Even restricting both factors to projective special linear groups
+does not determine which dimension goes with which characteristic.
+For example,
+\begin{equation}\label{eq:collision}
+\begin{aligned}
+307\,982\,787\,840\,000\,000
+ &=|\PSL_4(3)|\,|\PSL_3(25)|\\
+ &=|\PSL_3(9)|\,|\PSL_4(5)|.
+\end{aligned}
+\end{equation}
+The two ratios $|\PSL_3(9)|/|\PSL_4(3)|$ and
+$|\PSL_3(25)|/|\PSL_4(5)|$ both equal seven. Thus even the multiset
+of field sizes can change. We make no claim that four is sharp.
+
+\subsection{Earlier results}
+Artin's papers~\cite{artinL,artinC} on individual group orders
+are the starting point for the equal-order problem. In the modern
+list the only coincidences between distinct simple classes are
+the pair at $20160$ and the pairs of types $B_r,C_r$ over the same
+odd field for $r\ge3$~\cite[\S1]{garge}.
+Kimmerle, Lyons, Sandling and Teague~\cite{klst} discuss the
+extension to direct powers of a single simple group.
+Pyber~\cite[Lemma~2.3]{pyber} bounds the aggregate number of
+direct products of nonabelian simple groups of order at most $n$
+by $n^3$. Our question concerns a bound independent of the order,
+with exactly two factors that may be unrelated.
+
+Garge~\cite[Theorem~4.2 of the preprint]{garge} classifies order
+coincidences for two split, simply connected, semisimple algebraic
+groups with two simple factors each, evaluated over one common
+finite field, with no common factor and with $B$ and $C$ identified.
+Section~\ref{sec:examples} illustrates the effect of passing to
+simple quotients. Here the fields may vary independently, and we
+must also include twisted groups and groups outside Lie type.
+
+\subsection{Plan of the proof}
+Sections~\ref{sec:factorial} and~\ref{sec:menu} prove
+Theorem~\ref{thm:menu} without classification. In the full problem
+we use the factorial estimate again. For Lie type groups the key
+point is to bound the number of candidate fields without assuming
+that a field can be recovered uniquely. We first collect order
+estimates in Section~\ref{sec:orders}. In Section~\ref{sec:fields},
+a cyclotomic estimate bounds the overlap between orders having
+different field exponents. Too many exponents would force their
+least common multiple above its prescribed multiple.
+Section~\ref{sec:count} treats small complementary factors and
+assembles $C$. In equal characteristic a single primitive divisor
+locates a rank once both fields are known. Two nearby primitive
+indices force one of the factors to be large enough to bound
+its field in the first place.
+
+Throughout, logarithms are natural unless a base is indicated.
+Write $(a,b)=\gcd(a,b)$ in arithmetic expressions and put
+$V_p(x)=v_p(x)\log p$ for a positive integer $x$. We use repeatedly
+the elementary inequality
+\begin{equation}\label{eq:lcm}
+ \log\lcm_i x_i\ \ge\ \sum_i\log x_i-\sum_{i<j}\log(x_i,x_j).
+\end{equation}
+At each prime, pairing a largest valuation with every other one
+already subtracts all but that largest valuation.
+
+\section{Products of two factorials}\label{sec:factorial}
+
+\begin{proposition}\label{prop:fact}
+For each positive integer $M$ there are at most $180$ solutions
+of $a!b!=M$ with $5\le a\le b$.
+\end{proposition}
+
+We prove the proposition in several steps. Suppose there are at
+least two solutions and order them by their first coordinate.
+Write $(a,b)$ and $(a+h,b-k)$ for the first and last. The second
+coordinate decreases strictly. Also $b-k>b/2$, since
+$(\lfloor b/2\rfloor !)^2<b!\le M$. Put
+\[
+ D=b-a,\qquad T=h-k,\qquad L=\log b .
+\]
+The two intervals in
+\begin{equation}\label{eq:interval}
+ U=\prod_{i=1}^h(a+i)=\prod_{j=1}^k(b-k+j)
+\end{equation}
+are disjoint, with $a+h\le b-k$. Thus $D\ge h+k$ and
+$1\le k<h$. The same reasoning for any two solutions shows that
+the sum of the coordinates increases strictly. Consequently there
+are at most $T+1$ solutions. If $s_2(n)$ counts binary ones,
+Legendre's formula $v_2(n!)=n-s_2(n)$ gives
+\begin{equation}\label{eq:digits}
+ T=s_2(a+h)+s_2(b-k)-s_2(a)-s_2(b).
+\end{equation}
+For $b\le2^{90}$ all four digit sums lie between $1$ and $90$,
+so there are at most $179$ solutions. Henceforth $b>2^{90}$ and
+$1\le T\le 2L/\log 2<3L$.
+
+\begin{lemma}\label{lem:split}
+If $k<2^{85}$, there are at most $176$ solutions.
+\end{lemma}
+\begin{proof}
+The right interval in \eqref{eq:interval} is partitioned by the
+transitions between adjacent solutions. It contains at most one
+multiple of $2^{85}$. If present, cut the list of solutions at
+the transition containing this multiple, putting its endpoints
+in different sublists. Otherwise keep the list intact.
+For a sublist of at least two points use $h',k'$ for the lengths
+between its extremes. At each power $2^i$ the right interval
+contains at most $\lfloor k'/2^i\rfloor+1$ multiples, and none
+for $i\ge85$. The left interval contains at least
+$\lfloor h'/2^i\rfloor$ multiples. Hence
+\[
+ v_2(h'!)\le v_2(k'!)+84,\qquad v_2((h'-k')!)\le84,
+\]
+the second inequality by integrality of $\binom{h'}{k'}$.
+Since $v_2(88!)=85$, each sublist has at most $h'-k'+1\le88$
+points, with singletons allowed.
+\end{proof}
+
+\subsection{Width of the interval}
+By $\log(u/v)\ge(u-v)/u$ for $u\ge v>0$, and then
+$U\le(a+h)^h$, we have
+\begin{equation}\label{eq:width0}
+ \frac{k(D-h-k)+k(k+1)/2}{b}
+ \le\sum_{j=1}^k\log\frac{b-k+j}{a+h}
+ \le T\log(a+h)\le TL.
+\end{equation}
+
+\begin{lemma}\label{lem:width}
+For $b>2^{90}$ one has
+\begin{equation}\label{eq:width}
+                      h^3\le 2^{21} b L^2T^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may assume $h\ge b^{1/3}$. Then $k\ge0.99h$, since
+$3L/b^{1/3}<0.01$. By \eqref{eq:width0},
+\[
+ k^2\le 2bTL,\qquad
+ D\le h+k+bTL/k\le 6bTL/h .
+\]
+Indeed $4/0.99^2+1/0.99<6$. Thus $D/b\le18L^2/b^{1/3}<1/2$,
+so $a>b/2$. Both numerical comparisons follow at $2^{90}$
+using $90\log2<63$ and then by monotonicity.
+
+For each $\ell^j\le b$ the left interval has at most
+$\lfloor h/\ell^j\rfloor+1$ multiples. Summing over $j$ gives
+\[
+ V_\ell(U)\le V_\ell(h!)+\lfloor\log_\ell b\rfloor\log\ell
+                 \le V_\ell(h!)+L .
+\]
+Rosser and Schoenfeld~\cite[(3.6)]{rs} give
+$\pi(x)<1.25506x/\log x$ for $x>1$. Using $1.3$ in place of
+$1.25506$ and $\log(2h)\ge L/3$ yields
+\[
+              \sum_{\ell\le2h}V_\ell(U)
+              \le\log(h!)+\pi(2h)L\le h\log h+7.8h .
+\]
+
+A prime $\ell>2h$ dividing $U$ occurs in exactly one entry on
+each side of \eqref{eq:interval}. Both entries are divisible by
+the full power $\ell^{v_\ell(U)}$. Their positive difference lies
+between $D-h-k+1$ and $D-1$. None of these primes divides
+$(h+k-1)!$, whence
+\[
+            \prod_{\ell>2h}\ell^{v_\ell(U)}
+                 \ \bigm|\ \binom{D-1}{h+k-1}.
+\]
+Several prime powers can use the same difference since they are
+coprime. With $h\le h+k-1<2h$, the usual bound
+$\binom nw\le(en/w)^w$ now gives
+\[
+ h\log(b/2)\le\log U
+       \le h\log h+7.8h+2h\log(eD/h).
+\]
+Hence $bh\le2e^{9.8}D^2$. Substituting the bound for $D$ and
+using $72e^{9.8}<2^{21}$ proves \eqref{eq:width}.
+\end{proof}
+
+For $2^{90}<b\le2^{200}$ this gives
+$h^3\le 2^{21}2^{200}\cdot9\cdot140^4<2^{255}$, so
+Lemma~\ref{lem:split} applies. In the rest of the proof
+\begin{equation}\label{eq:huge}
+ b>2^{200},\qquad L>138,\qquad h<b^{9/20}.
+\end{equation}
+The last inequality follows from $2^{21}\cdot9 L^4<b^{7/20}$.
+Here and below comparisons of powers with logarithms use
+$138<200\log2<140$ and the decrease of $e^{-cL}L^d$ for $L>d/c$
+when $c,d>0$.
+
+\subsection{Integral points on a short arc}
+Put $F(x)=\log\Gamma(x+1)$. For $x\ge5$,
+\begin{equation}\label{eq:deriv}
+ \log x\le F'(x)\le\log(x+1),\qquad
+ \frac1{x+1}\le F''(x)\le\frac1x,\qquad |F'''(x)|\le x^{-2}.
+\end{equation}
+Indeed $F''(x)=\sum_{j\ge1}(x+j)^{-2}$ by the trigamma
+series~\cite[5.15.1]{dlmf}. Integral comparison gives the last
+two bounds, differentiating the series for the third derivative.
+Convexity and the gamma recurrence give the first by adjacent
+unit secants. Define $y=y(x)$ by
+\[
+ F(x)+F(y)=\log M,\quad a\le x\le a+h,\quad b-k\le y\le b .
+\]
+This is possible by monotonicity and the two endpoints. We have
+$y\ge x$ and
+\begin{equation}\label{eq:implicit}
+ y'=-\frac{F'(x)}{F'(y)},\qquad
+ y''=-\frac{F''(x)+F''(y)(y')^2}{F'(y)}<0.
+\end{equation}
+Thus $|y'|\le1$ and $|y''|\le4/(aL)$ since $F'(y)\ge L/2$.
+
+For $j+1$ distinct increasing arguments $z_i$, the determinant
+with rows $(1,z_i,\ldots,z_i^{j-1},g(z_i))$ equals
+\begin{equation}\label{eq:det}
+             \frac{g^{(j)}(\xi)}{j!}\prod_{i<l}(z_l-z_i)
+\end{equation}
+for some intermediate $\xi$ if $g$ is $j$ times continuously
+differentiable. Interpolate by a polynomial of degree at most $j$
+and apply Rolle's theorem $j$ times to the error to obtain its
+leading coefficient. In particular three solutions give a nonzero
+integer determinant with rows $(1,x,y)$ of magnitude at most
+$2h^3/(aL)$.
+
+\subsection{The range \texorpdfstring{$a\le b/2$}{a at most b/2}}
+By \eqref{eq:huge}, $D-h-k\ge b/3$, so
+\eqref{eq:width0} gives $k\le3TL$ and $h\le10L^2$.
+If $a\ge1000L^6$ the determinant bound is at most $2/L<1$,
+allowing at most two solutions. Otherwise
+\[
+ \log(a+h)\le\log(2000L^6)\le8\log L\le (L-\log2)/2.
+\]
+The last comparison holds at $138$ and the difference between
+the right and left sides increases thereafter. Since
+$k\log(b/2)\le h\log(a+h)$, we get $k\le h/2$ and $h\le2T\le6L$.
+For $L\le2^{32}$ apply Lemma~\ref{lem:split} again.
+
+If $L>2^{32}$ and there are three or more solutions, one
+adjacent transition avoids the sole possible multiple of the
+smallest power of two strictly exceeding $k$ in the right interval.
+Write $h',k'$ for the lengths of that transition. Comparing the
+logarithms and then counting even entries on the left gives
+\[
+ h'\log(a+h)\ge k'\log(b/2),\qquad
+ \lfloor h'/2\rfloor\le k'\log_2 k .
+\]
+Consequently
+\[
+ k'\frac{L}{16\log L}\le h'\le2k'\log_2(6L)+1<5k'\log L.
+\]
+For the last inequality divide by $k'\log L$ and use
+$\log L>32\log2$. This contradicts $L>80(\log L)^2$, valid at
+$2^{32}$ and thereafter.
+
+\subsection{The range \texorpdfstring{$a>b/2$}{a greater than b/2}}
+Set $t(x)=x+y(x)$. The bounds \eqref{eq:deriv} and
+\eqref{eq:implicit} give
+\begin{equation}\label{eq:arc}
+       \frac1{4bL}\le-t''\le\frac8{bL},\qquad
+                       |t'''|\le\frac{20}{b^2L}.
+\end{equation}
+For the lower bound use $F''(x)\ge1/(b+1)$ and
+$F'(y)\le2L$. For the third derivative,
+\[
+ F'(y)y'''=-F'''(x)-F'''(y)(y')^3-3F''(y)y'y'' .
+\]
+The right side has magnitude at most $(8+48/L)/b^2$.
+If $h\le b^{3/10}$ the three-point determinant has magnitude
+at most $4b^{-1/10}/L<1$.
+
+For $h>b^{3/10}$ we use the integer coordinate $t$ to reverse
+the parametrization. From \eqref{eq:width} and $T\le3L$,
+\[
+ \frac{h^2}{bLT}\le2^{14}b^{-1/3}(3L^2)^{1/3}<1/16,\qquad
+ 1920 L^2<b^{3/10}.
+\]
+The mean of $t'$ on the arc is $T/h$. The oscillation is at most
+$8h/(bL)<T/(2h)$ by \eqref{eq:arc}. Therefore, even at the
+endpoints,
+\[
+                 \frac{T}{2h}\le t'\le\frac{2T}{h}
+                       \le\frac{6L}{b^{3/10}}.
+\]
+In particular $|t't'''|\le1/(16b^2L^2)\le(t'')^2$.
+For the inverse $x=g(t)$ this proves
+\[
+ 0<g'''(t)=\frac{3(t'')^2-t't'''}{(t')^5}
+       \le\frac{2^{13}h^5}{T^5 b^2L^2},
+\]
+using $(3\cdot8^2+1/16)2^5<2^{13}$.
+
+Partition the $t$-range of length $T$ into 50 equal intervals,
+assigning any common endpoint just once. More than $150$ points
+would place four in one interval. By \eqref{eq:det} their rows
+$(1,t,t^2,x)$ give a nonzero integer determinant. By bounding
+the six differences by $T/50$ and using \eqref{eq:width}, we
+bound the absolute value of this determinant by
+\[
+ \frac{2^{13}h^5T}{6\cdot50^6 b^2L^2}
+ \le \frac{2^{48}3^{13/3}}{6\cdot50^6}\,b^{-1/3}L^{17/3}
+ <\frac1{200}.
+\]
+For the last comparison we cube at $b=2^{200}$ and use
+\[
+    200^3\,2^{144}3^{13}140^{17}<(6\cdot50^6)^3\,2^{200}.
+\]
+This contradiction completes the proof of
+Proposition~\ref{prop:fact}.\hfill$\square$
+
+\section{The restricted numerical orders}\label{sec:menu}
+
+Here we use only the formulas for the numbers in $\mathcal M$.
+For $q=p^f\ge4$ let $d=(2,p-1)$. Then
+\begin{equation}\label{eq:P}
+ P(q)=q(q^2-1)/d,\quad q^2<P(q)<q^3,\quad v_p(P(q))=f .
+\end{equation}
+
+\begin{lemma}\label{lem:largeP}
+At most ten distinct prime powers $q\ge4$ satisfy
+$P(q)\mid N$ and $P(q)\ge\sqrt N$.
+\end{lemma}
+\begin{proof}
+If a candidate occurs, then $N>1$ and
+$V_p(N)\ge\log q>(\log N)/6$. Summing over distinct such
+$p$ allows at most five. Suppose for one prime three exponents
+$a<b<c$ occur. We have $c<2a$, since $P$ is increasing along
+powers of $p$ and
+\[
+ \frac{P(q^2)}{P(q)^2}=\frac{d(q^2+1)}{q^2-1}>1,\qquad
+ P(p^c)\le N\le P(p^a)^2 .
+\]
+For $i\in\{a,b,c\}$ put $W_i=(p^{2i}-1)/d$. These integers
+are prime to $p$, and $(W_i,W_j)=(p^{2(i,j)}-1)/d$. By
+\eqref{eq:lcm},
+\[
+\begin{aligned}
+ N&\ge p^c\frac{W_aW_bW_c}{(W_a,W_b)(W_a,W_c)(W_b,W_c)}\\
+  &\ge(15/16)^3 p^{c+2(a+b+c)-2((a,b)+(a,c)+(b,c))}\\
+  &\ge(15/16)^3 p^{6a+2b-c}>p^{6a}.
+\end{aligned}
+\]
+Here all three denominators $d$ cancel, each $p^{2i}\ge16$,
+the three exponent gcds sum to at most $2(c-a)$, and $2b-c\ge3$.
+Yet $N\le P(p^a)^2<p^{6a}$.
+\end{proof}
+
+For later use, if $B=m!/n!$ and $h=m-n>0$, counting multiples
+as in Lemma~\ref{lem:width} gives
+\begin{equation}\label{eq:factquot}
+ V_p(B)\le V_p(h!)+\log m\le h\log2+\log m,\qquad
+ \log B\ge h(\log m-1).
+\end{equation}
+Indeed $\log p/(p-1)\le\log2$, and the mean logarithm of the
+largest $h$ integers up to $m$ is at least $(\log m!)/m$,
+which is at least $\log m-1$ by integration.
+
+\begin{lemma}\label{lem:altP}
+At most $75$ indices $n\ge5$ satisfy $Y_n=2N/n!=P(q)$ for
+some prime power $q\ge4$.
+\end{lemma}
+\begin{proof}
+If the set is nonempty let $m$ be its largest index. For $m<80$
+there are at most $75$ indices. Otherwise, for each $n\le m-24$
+in the set, choose one representation $Y_n=P(p^f)$. Apply
+\eqref{eq:factquot} to $B=Y_n/Y_m=m!/n!$ to get
+\[
+ \frac{V_p(B)}{\log B}
+ \le\frac{\log2+(\log m)/24}{\log m-1}<0.26.
+\]
+The fraction decreases with $m$ and the inequality holds at $80$.
+Since $V_p(Y_n)>(\log Y_n)/3$, we obtain
+\begin{equation}\label{eq:early}
+ V_p(Y_m)>(1/3-0.26)\log Y_n>(\log Y_n)/14 .
+\end{equation}
+Summation at the common integer $Y_m$ allows at most 13 primes.
+
+For one such prime the exponents form a strictly decreasing
+divisibility chain as $n$ increases. Indeed $Y_{n'}\mid Y_n$ for
+$n'>n$. Removing the $p$-parts and cancelling the common $d$ gives
+$p^{2f'}-1\mid p^{2f}-1$, so $f'\mid f$, with equality excluded.
+The smallest exponent is at least $v_p(Y_m)$. By \eqref{eq:early}
+at the largest exponent and $Y_n>p^{2f}$ it exceeds one seventh
+of the largest. Four terms would force a ratio of at least eight.
+Thus at most $13\cdot3+24=63$ indices occur when $m\ge80$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:menu}]
+Two factorial orders contribute at most $180$ by
+Proposition~\ref{prop:fact} with $M=4N$. Lemma~\ref{lem:largeP}
+covers all pairs of two $P$-values together with all prime times
+$P$ pairs having $P\ge\sqrt N$. Each large value forces its
+partner. There are at most two further possibilities with a prime
+at least $\sqrt N$, since three distinct such primes cannot
+divide $N>1$. Lemma~\ref{lem:altP} gives $75$ for factorial
+times $P$. Two primes give at most one pair. Finally a prime
+times a factorial order gives at most one, since $p\,a!=p'\,b!$
+with $a<b$ would make $p$ composite. Adding these upper bounds,
+even if some pairs occur in several counts, gives
+\[
+                    180+10+2+75+1+1=269 .\qedhere
+\]
+\end{proof}
+
+\section{Orders of groups of Lie type}\label{sec:orders}
+
+We now invoke CFSG, in the form described by Wilson~\cite{wilson}.
+It suffices to cover all simple classes, and duplicate labels are
+harmless. Besides the cyclic and alternating groups, take the
+$26$ sporadic groups and $\,{}^2F_4(2)'$ as $I=27$ isolated labels.
+Use the simple groups in the families below, writing $q=p^f$.
+For linear and unitary groups $r$ denotes dimension. For the
+other classical groups it denotes rank. We refer to either
+parameter as rank in counting arguments. Write $A_r(q)$ for
+the order in a specified family.
+
+\subsection{Classical families}
+In Table~\ref{tab:classical}, the rows give $A_r(q)=q^u W_0/d$.
+The families are $L_r=\PSL_r$, $U_r=\PSU_r$,
+$B_r=\mathrm{P}\Omega_{2r+1}$, $C_r=\PSp_{2r}$ and
+$D_r^\epsilon=\mathrm{P}\Omega_{2r}^{\epsilon}$. Use $r\ge2$
+for $L,B,C$, $r\ge3$ for $U$ and $r\ge4$ for $D^\epsilon$.
+For $L,U$ take $\epsilon=1,-1$, respectively.
+The degree $\Delta$ is the degree of the numerator in $q$.
+
+\begin{table}[htbp]
+\caption{Classical simple quotient orders $q^u W_0/d$.}
+\label{tab:classical}
+\centering\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lclcc@{}}
+\toprule
+Type & $u$ & $W_0$ & $d$ & $\Delta$\\
+\midrule
+$L,U$ & $\binom r2$ & $\prod_{i=2}^r(q^i-\epsilon^i)$
+  & $(r,q-\epsilon)$ & $r^2-1$\\
+$B,C$ & $r^2$ & $\prod_{i=1}^r(q^{2i}-1)$
+  & $(2,q-1)$ & $2r^2+r$\\
+$D^\epsilon$ & $r(r-1)$ & $(q^r-\epsilon)\prod_{i=1}^{r-1}(q^{2i}-1)$
+  & $(4,q^r-\epsilon)$ & $2r^2-r$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Compare the cyclotomic factorizations in
+Glasby, Niemeyer and Popiel~\cite[Table~2]{gnp}.
+There is a sign misprint in the $d$ column of the $\,{}^2D_r$
+row on p.~4 of arXiv:1712.05899v1. The minus type has
+$d=(4,q^r+1)$, whereas the preprint repeats $(4,q^r-1)$.
+
+To see the sign directly, suppose $q$ is odd. The passage from
+$\mathrm{SO}_{2r}^\epsilon(q)$ to $\Omega_{2r}^\epsilon(q)$ costs
+a factor two. The further projective quotient costs another
+factor two precisely when $-1$ has trivial spinor norm
+\cite[Chapter~3]{wilson}. In an orthogonal basis the negative
+identity is the product of the coordinate reflections. Its spinor
+norm is the square class of the product of their quadratic values.
+This class is $(-1)^r$ for the split form, and $(-1)^r$ times a
+nonsquare for the minus form. In minus type it is trivial exactly
+when $q^r\equiv-1\pmod4$. Thus the divisor is four in this case
+and two for $q^r\equiv1\pmod4$. In even characteristic there is
+no such central division and $(4,q^r+1)=1$. For instance
+$D_4^-(3)$ has divisor two, while $D_4^+(3)$ has divisor four.
+
+\subsection{Exceptional families}
+Set $r=1$ as a size parameter for all ten rows of
+Table~\ref{tab:exceptional}. We use Tong-Viet~\cite[Table~1]{tv},
+with the field size denoted there by $q^2$ in the Suzuki and Ree
+rows written here as $q$. A positive entry $j$ stands for $q^j-1$,
+a negative entry $-j$ for $q^j+1$, and $12/4$ for
+$(q^{12}-1)/(q^4-1)=q^8+q^4+1$. In the last three rows $q$
+is an odd power of the base prime $2,3,2$, respectively, with
+exponent at least three.
+For $W_0=\prod_i\Phi_i(q)^{e_i}$ let
+$w=\max_i e_i\varphi(i)$, where $\varphi$ is Euler's function.
+The last column follows by using the divisors of $j$ for $q^j-1$
+and the divisors of $2j$ which do not divide $j$ for $q^j+1$.
+For example, $12/4$ contributes $\Phi_3\Phi_6\Phi_{12}$.
+
+\begin{table}[htbp]
+\caption{Exceptional simple quotient orders $q^uW_0/d$.}
+\label{tab:exceptional}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlcrr@{}}
+\toprule
+Type & $u$ & Signed entries for $W_0$ & $d$ & $\Delta$ & $w$\\
+\midrule
+$G_2$ & 6 & $2,6$ & $1$ & 14 & 2\\
+$F_4$ & 24 & $2,6,8,12$ & $1$ & 52 & 4\\
+$E_6$ & 36 & $2,5,6,8,9,12$ & $(3,q-1)$ & 78 & 6\\
+$\,{}^2E_6$ & 36 & $2,-5,6,8,-9,12$ & $(3,q+1)$ & 78 & 6\\
+$E_7$ & 63 & $2,6,8,10,12,14,18$ & $(2,q-1)$ & 133 & 7\\
+$E_8$ & 120 & $2,8,12,14,18,20,24,30$ & $1$ & 248 & 8\\
+$\,{}^3D_4$ & 12 & $2,6,12/4$ & $1$ & 28 & 4\\
+$\,{}^2B_2$ & 2 & $1,-2$ & $1$ & 5 & 2\\
+$\,{}^2G_2$ & 3 & $1,-3$ & $1$ & 7 & 2\\
+$\,{}^2F_4$ & 12 & $1,-3,4,-6$ & $1$ & 26 & 4\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+We omit $L_2(2)$, $L_2(3)$, $U_3(2)$, $B_2(2)$, $C_2(2)$,
+$G_2(2)$, $\,{}^2B_2(2)$, $\,{}^2G_2(3)$ and $\,{}^2F_4(2)$
+since they are nonsimple. The simple derived groups of $C_2(2)$,
+$G_2(2)$ and $\,{}^2G_2(3)$ occur as $\Alt_6$, $U_3(3)$ and
+$L_2(8)$, respectively. We have already
+included $\,{}^2F_4(2)'$. We may retain both $B$ and $C$ labels
+even where they coincide.
+
+\subsection{Uniform estimates}
+We give numerical choices throughout to make the final constant
+unambiguous. Put
+\begin{equation}\label{eq:constants}
+\begin{gathered}
+ \alpha=\tfrac14,\qquad \beta=256,\qquad c=1/4096,\qquad r_0=1024,\\
+ b_0=\tfrac12,\qquad b_1=256,\qquad E=10^6 .
+\end{gathered}
+\end{equation}
+For $A=A_r(p^f)$, write $W=W_0/d$ and define
+\[
+             H_p(f,R)=\prod_{i=1}^R(p^{fi}-1).
+\]
+
+\begin{lemma}\label{lem:orders}
+For every listed Lie type order,
+\begin{align}
+ \alpha r^2\log q\le\log A&\le\beta r^2\log q,\qquad
+ \min\{V_p(A),\log W\}\ge c\log A,\label{eq:scale}\\
+ V_p(A)&=u\log q,\qquad W\mid H_p(f,30r)^2.\label{eq:H}
+\end{align}
+Within a fixed classical family and field, $A_r(q)\mid4A_R(q)$
+if $R>r$. If $R>r\ge r_0$ then, with $L'=\log(A_R(q)/A_r(q))$,
+\begin{equation}\label{eq:growth}
+ L'\ge b_0(R-r)R\log q,\qquad
+ V_p(A_R(q))-V_p(A_r(q))\ge0.47 L'.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Both $W_0$ and $d$ are prime to $p$. To prove the divisibility
+in \eqref{eq:H}, replace each $q^j+1$ by its multiple $q^{2j}-1$
+and the triality quotient by $q^{12}-1$. In either table there
+are at most two occurrences of any resulting index and each
+index is at most $30r$.
+
+In the classical table the ratio $W_0/q^{\Delta-u}$ lies between
+$1/4$ and $2$. For the lower bound use
+$\prod_{i\ge2}(1-2^{-i})\ge1-\sum_{i\ge2}2^{-i}=1/2$
+and allow one more factor of at least $1-2^{-4}$ in type $D$.
+The upper bound follows from $\exp(1/2+2^{-4})<2$.
+As $d\le\max(4,r)$,
+\begin{equation}\label{eq:degreeerror}
+             |\log A-\Delta\log q|\le\log(8r).
+\end{equation}
+For $r\ge4$, $\Delta-u\ge r^2/2$ and
+$\log_q(4r)\le r$ give $W\ge q^{r^2/4}$. For $r=2,3$
+one has $W\ge q$ directly, using $(q^2-1)/2\ge q$ in the
+admissible linear case of dimension two. In the exceptional table
+$W\ge q$ follows by using $q^j-1\ge q^{j-1}$ and the displayed
+quotient for triality. Also $A\le 2^8 q^\Delta\le q^{256}$
+there. In both tables $u\ge r^2/4$ and $W\ge q^{r^2/16}$.
+These bounds give \eqref{eq:scale}.
+
+For $L,U$, the new central divisor at each step divides
+$q-\epsilon$, hence divides the new numerator factor
+$q^{r+1}-\epsilon^{r+1}$. For $B,C$ the divisor is constant.
+For $D^\epsilon$ the earlier terminal factor $q^r-\epsilon$
+divides $q^{2r}-1$ in the larger numerator, and a single factor
+four clears the later divisor for any gap.
+
+Let $d'=\Delta_R-\Delta_r\ge (R-r)R$. For $R\ge1024$ we have
+$2\log(8R)\le R\log2/32$, by checking the endpoint and
+differentiating. Thus \eqref{eq:degreeerror} gives
+$|L'-d'\log q|\le d'\log q/32$. Also
+$2(u_R-u_r)=d'-(R-r)$ in each row. The defining fraction is
+therefore at least $(1-1/1024)/(2(1+1/32))>0.47$.
+\end{proof}
+
+\begin{lemma}\label{lem:other}
+For every prime $\ell\ne p$ one has
+\begin{equation}\label{eq:other}
+ V_\ell(A)\le b_1 r\log q,\qquad V_\ell(A)\le0.42\log A+E .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an integer $z$ with $|z|\ge2$, $\ell\nmid z$, we first show
+\begin{equation}\label{eq:lift}
+ V_\ell\left(\left|\prod_{i=1}^m(z^i-1)\right|\right)
+ \le m\log|z|+3m\log2 .
+\end{equation}
+For odd $\ell$, put $t=\ord_\ell(z)$ and $n=\lfloor m/t\rfloor$.
+Only multiples of $t$ contribute. Lifting the exponent gives
+$nV_\ell(|z^t-1|)+V_\ell(n!)$, which suffices since
+$|z^t-1|\le2|z|^t$ and $V_\ell(n!)\le n\log2$. For odd $z$ use
+\[
+ v_2(z^i-1)\le v_2(z-1)+v_2(z+1)+v_2(i).
+\]
+One of $z\pm1$ has valuation one and the other has absolute value
+at most $2|z|$. Summing proves \eqref{eq:lift}. The lifting
+formulas here follow by factoring off an exponent prime to $\ell$
+and expanding the $\ell$th power by the binomial theorem. For
+$\ell=2$ take the first square separately, after which the base
+is $1$ modulo four.
+
+Use $m=r$ and $z=q,-q,q^2$ for $L,U$ and the remaining classical
+types, respectively. In type $D$ the last factor $q^{2r}-1$
+covers the terminal term. Thus $V_\ell(A)\le5r\log q$, which by
+\eqref{eq:scale} gives the second estimate for $r\ge r_0$.
+For smaller ranks the coefficient of $\log q$ in \eqref{eq:lift}
+is $r$ or $2r$, at most $2\Delta/5$ except in type $L_2$.
+There $(q-1,q+1)\le2$ gives
+$V_\ell(q^2-1)\le\log(q+1)+\log2$. The error
+$3r\log2+(2/5)\log(8r)$ from \eqref{eq:degreeerror} is below $E$.
+
+For exceptional groups the first estimate follows from
+\eqref{eq:scale}. For distinct $i,j\le30$ the gcd of $\Phi_i(q)$
+and $\Phi_j(q)$ divides their nonzero integral resultant, by
+the resultant identity. Its absolute value is at most $2^{900}$,
+since it is a product of at most $900$ differences of roots of
+unity. Thus at most one index can have
+$V_\ell(\Phi_i(q))>900\log2$. Its contribution is at most
+$w\log(q+1)$ by the root factorization, and
+$w\le2\Delta/5$ by Table~\ref{tab:exceptional}.
+The remaining multiplicities sum to at most $\Delta\le248$.
+Since $A\ge q^\Delta/2^{10}$ by the same table, the total error
+is at most $(900\cdot256+256+10)\log2<E$.
+\end{proof}
+
+\section{How many fields can occur?}\label{sec:fields}
+
+A single integer can have many divisors of Lie type in a given
+field. We bound the number of fields for divisors of large
+logarithmic size, allowing the families and ranks to vary.
+
+\begin{proposition}\label{prop:fields}
+Fix $0<\delta\le1$. For every integer $M\ge2$ the orders
+$A_r(p^f)$ satisfying
+\[
+                   A_r(p^f)\mid M,\qquad A_r(p^f)\ge M^\delta
+\]
+use at most $H(\delta)$ distinct fields $p^f$, where $H$ is
+given by \eqref{eq:Hfield} below.
+\end{proposition}
+
+Write $L=\log M$. By \eqref{eq:scale}, each defining prime
+satisfies $V_p(M)\ge c\delta L$, leaving at most $1/(c\delta)$
+choices. Fix one such prime $p$ and choose a representative for
+each possible $f$. For that representative put $R=30r$ and write
+$W_f$ for the part of its order prime to $p$. We have
+\begin{equation}\label{eq:rep}
+ \frac{900\delta}{\beta}L\le fR^2\log p\le3600 L,\qquad
+ W_f\mid M,\quad \log W_f\ge c\delta L.
+\end{equation}
+For another representative use $g,S$ in place of $f,R$, and write
+$f/g=a/b$ in lowest terms. In particular
+\begin{equation}\label{eq:SR}
+               S\le R\sqrt{(1024/\delta)(a/b)}.
+\end{equation}
+
+\subsection{A cyclotomic cover}
+For $n=fi$, call $d\mid n$ eligible if $d/(d,g)\le S$.
+This means $d\mid gj$ for some $1\le j\le S$.
+
+\begin{lemma}\label{lem:cover}
+For arbitrary positive integers $f,g,R,S$ and prime $p$,
+\begin{equation}\label{eq:cover}
+ \gcd(H_p(f,R),H_p(g,S))\ \bigm|\
+ (p+1)^R f^R R!\prod_{i=1}^R
+       \prod_{\substack{d\mid fi\\d/(d,g)\le S}}\Phi_d(p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We cover the entire valuation on the left product $H_p(f,R)$
+at every prime occurring in both products. For an odd such prime
+$\ell$ and any $n=fi$ with $\ell\mid p^n-1$, put
+$d=\ord_\ell(p)$. It is eligible by occurrence on the other side.
+The entire $\ell$-part of $p^d-1$ occurs in $\Phi_d(p)$ by
+minimality of $d$. Lifting adds $v_\ell(n/d)\le v_\ell(n)$,
+covered over all $i$ by $f^R R!$.
+If $p$ is odd and $\ell=2$, the eligible index one contributes
+$p-1$ and we use
+$v_2(p^n-1)\le v_2(p-1)+v_2(p+1)+v_2(n)$.
+This accounts for the extra $(p+1)^R$. When $p=2$ both products
+are odd. The argument permits different cyclotomic values to
+have common prime divisors.
+\end{proof}
+
+\subsection{The total degree of the cover}
+Set $U_\delta=2^{2049}(1024/\delta)^{1/8}$.
+
+\begin{lemma}\label{lem:weight}
+Under \eqref{eq:SR},
+\begin{equation}\label{eq:weight}
+ \sum_{i=1}^R\ \sum_{\substack{d\mid fi\\d/(d,g)\le S}}\varphi(d)
+ \le U_\delta fR^2(ab)^{-1/16}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $i$ uniformly in $1,\ldots,R$ and, conditional on $i$,
+choose $t$ uniformly in $1,\ldots,n$ with $n=fi$.
+The divisor $d=n/(n,t)$ has probability $\varphi(d)/n$ for
+each $d\mid n$. As $d/(d,g)=n/(n,gt)=ai/(ai,bt)$, we obtain
+\[
+ \sum_{\substack{d\mid n\\d/(d,g)\le S}}\varphi(d)
+     =n\Prob\left(\left.\frac{ai}{(ai,bt)}\le S\ \right|\ i\right).
+\]
+On this event $(S(ai,bt)/(ai))^{1/4}\ge1$. Using
+$(ai,bt)\le(ai,b)(ai,t)=(i,b)(ai,t)$ and \eqref{eq:SR},
+the indicator is bounded above by
+\begin{equation}\label{eq:indicator}
+ (1024/\delta)^{1/8}(ab)^{-1/8}
+       (R/i)^{1/4}(i,b)^{1/4}(ai,t)^{1/4}.
+\end{equation}
+We bound the two gcd factors on average. Write
+$\sigma(n)=\sum_{d\mid n}d^{-1/2}$. Counting multiples of $d$
+in an initial interval gives
+\[
+ \E (i,b)^{1/2}\le\sigma(b),\qquad
+ \E\big((ai,t)^{1/2}\mid i\big)\le\sigma(ai)\le\sigma(a)\sigma(i).
+\]
+Indeed one can bound the square root of a gcd by the sum of the
+square roots of all common divisors. Submultiplicativity follows
+by splitting divisors prime by prime, and
+$\E\sigma(i)\le\sum_{d\ge1}d^{-3/2}\le3$.
+
+For clarity, the divisor count satisfies
+$\sigma(n)\le\tau(n)\le2^{2048}n^{1/8}$. For primes $\ell\ge256$
+use $j+1\le2^j\le\ell^{j/8}$. For each of fewer than $256$
+smaller primes use
+\[
+ (j+1)\ell^{-j/8}\le\sum_{k\ge0}(k+1)2^{-k/8}
+    =(1-2^{-1/8})^{-2}<256,
+\]
+where $(16/15)^8<2$. Cauchy--Schwarz now gives
+\[
+ \E\big((i,b)^{1/4}(ai,t)^{1/4}\big)
+ \le\sqrt{3\sigma(a)\sigma(b)}
+ \le2^{2049}(ab)^{1/16}.
+\]
+Since $n(R/i)^{1/4}\le fR$, multiplying \eqref{eq:indicator}
+by $n$, averaging and multiplying by $R$ proves \eqref{eq:weight}.
+\end{proof}
+
+\subsection{Counting exponents}
+By \eqref{eq:H}, the gcd of $W_f,W_g$ divides the square of
+the gcd in \eqref{eq:cover}. Use
+$\log\Phi_d(p)\le\varphi(d)\log(p+1)$,
+$\log(p+1)\le2\log p$ and \eqref{eq:rep} to obtain
+\begin{equation}\label{eq:overlap}
+ \frac{\log\gcd(W_f,W_g)}{L}
+ \le14400\,U_\delta(ab)^{-1/16}
+          +14400\,\frac{1+\log(fR)}{fR}.
+\end{equation}
+Indeed the degree term costs at most $4U_\delta fR^2\log p$
+times $(ab)^{-1/16}$. The other factors cost at most
+$2R(\log(p+1)+\log(fR))$ before division by $L$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:fields}]
+For this value of $\delta$ put
+\[
+\begin{aligned}
+ m&=\ceil{2/(c\delta)},\qquad \eta=m^{-2},\\
+ F&=\ceil{(57600/\eta)^2},\qquad
+ K=\ceil{(28800\,U_\delta/\eta)^{16}},\\
+ D_K&=\#\{(a,b)\in\mathbb Z_{>0}^2:ab\le K\}
+     =\sum_{a=1}^K\lfloor K/a\rfloor .
+\end{aligned}
+\]
+Discard at most $F$ exponents $f\le F$. Since
+$1+\log x\le2\sqrt x$ for $x\ge1$, any remaining pair with
+$ab>K$ has $\log\gcd(W_f,W_g)\le\eta L$ by \eqref{eq:overlap}.
+Each fixed $f$ has at most $D_K$ neighbors $g$ with $ab\le K$,
+including itself, since the reduced ratio determines $g$.
+
+If more than $(m-1)D_K$ exponents remain, choose an exponent
+and delete its neighbors, repeating to obtain $m$ mutually
+separated exponents. By \eqref{eq:lcm} their $W$-values have
+logarithmic least common multiple at least
+\[
+           \left(mc\delta-\binom m2\eta\right)L>L.
+\]
+This contradicts divisibility by $M$. Including all defining primes
+we may therefore take
+\begin{equation}\label{eq:Hfield}
+              H(\delta)=\ceil{1/(c\delta)}\big(F+(m-1)D_K\big).
+              \qedhere
+\end{equation}
+\end{proof}
+
+\begin{corollary}\label{cor:fixed}
+Put $T_0=10+6r_0$ and $B_0=I+2+H(1)(T_0+6)$.
+There are at most $B_0$ simple isomorphism classes of any one order.
+\end{corollary}
+\begin{proof}
+Order one contributes nothing. For larger orders use
+Proposition~\ref{prop:fields} with $\delta=1$.
+At each field the exceptional labels and the classical labels of
+rank below $r_0$ contribute at most $T_0$. Each of the six
+classical families contributes at most one further rank by
+\eqref{eq:growth}. Add the isolated labels and at most one cyclic
+and one alternating group. This avoids any need for the sharp
+equal-order theorem in the upper bound.
+\end{proof}
+
+\section{Counting the two factors}\label{sec:count}
+
+Fix $N\ge2$. All bounds below count unordered pairs of simple
+classes, and may count a pair several times. A classical rank
+is called large if it is at least $r_0$ from \eqref{eq:constants}.
+
+\subsection{Isolated, cyclic and alternating factors}
+An isolated factor gives at most $IB_0$ choices by
+Corollary~\ref{cor:fixed}. The alternating--alternating,
+cyclic--cyclic and cyclic--alternating cases give $180+1+1$
+by Section~\ref{sec:menu}. Suppose a prime is paired with a Lie
+type order $A_r(p^f)$. A prime at least $\sqrt N$ gives at most
+$2B_0$ choices. Otherwise the Lie type order is at least $\sqrt N$,
+so there are at most $H(1/2)$ fields. At fixed field and classical
+family,
+\[
+              v_p(N)=fu(r)+\mathbf1_{\{\text{partner prime}=p\}} .
+\]
+Since $u(r)$ increases strictly this allows at most two ranks. The
+prime is then forced. With ten exceptional families this gives
+$2B_0+22H(1/2)$ choices in total for prime times Lie type.
+
+\subsection{An alternating and a Lie type factor}
+For $0<\lambda\le1$ put
+\[
+                  D_\lambda=\ceil{2e^{4/\lambda}+8/\lambda}.
+\]
+If $B=m!/n!$, $m>n\ge5$ and $V_p(B)\ge\lambda\log B$,
+then $h=m-n\le D_\lambda$. Indeed \eqref{eq:factquot} and
+$\log B\ge(h/2)\log(m/2)$ give
+\begin{equation}\label{eq:diam}
+ \lambda\le\frac2{\log(m/2)}
+        +\frac{2\log m}{h\log(m/2)} .
+\end{equation}
+For $m\ge2e^{4/\lambda}$ the first term is at most $\lambda/2$
+and the second is at most $4/h$. Otherwise use $h<m$.
+
+Consider all $n$ for which $Y_n=2N/n!$ is a Lie type order.
+If any occur, let $n_0$ be the least and set $Y_0=Y_{n_0}$.
+All $Y_n$ divide $Y_0$. Choose a defining prime $p$ of $Y_0$.
+If $Y_n<Y_0^{c/2}$, then
+\[
+ V_p(Y_0/Y_n)\ge(c/2)\log Y_0\ge(c/2)\log(Y_0/Y_n)
+\]
+by \eqref{eq:scale}. Thus $n-n_0\le D_{c/2}$, giving at most
+$(D_{c/2}+1)B_0$ pairs. All remaining partners use at most
+$H(c/2)$ fields by Proposition~\ref{prop:fields} applied to
+$Y_0$, even if $Y_0$ itself is small relative to $N$.
+
+At one such field we have at most $T_0$ exceptional or small-rank
+labels, each determining $n$. Within a fixed classical family,
+take two large ranks with indices $n<m$. Their order ratio is
+$Y_n/Y_m=m!/n!$. Applying \eqref{eq:growth} at their own
+defining prime and then \eqref{eq:diam} gives $m-n\le D_{0.47}$.
+Consequently the total in this case is at most
+\begin{equation}\label{eq:altlie}
+ (D_{c/2}+1)B_0+H(c/2)\big(T_0+6(D_{0.47}+1)B_0\big).
+\end{equation}
+
+\subsection{Two Lie type factors}
+Orient each pair as $A\ge Y$, $AY=N$. The field of $A$ has at
+most $H(1/2)$ possibilities. Per field, the exceptional and small
+first labels account for at most $T_0B_0$ pairs. Fix the first
+field $p^f$ and one classical family, with $A=A_r(p^f)$ of
+large rank. A given partner class now leaves at most one first
+rank by strict increase. A given first rank leaves at most
+$B_0$ partner classes. We use both observations below.
+
+\subsection{Different defining characteristics}
+Consider just the partners defined in characteristic other than
+$p$. If the collection is nonempty, let $r_*$ be the least first
+rank and $Y_*=N/A_{r_*}$ the largest partner. Lemma~\ref{lem:orders}
+gives $Y\mid4Y_*$ since $4Y_*/Y=4A_r/A_{r_*}$.
+The prime $p$ is nondefining for $Y_*$. By
+\eqref{eq:growth} and \eqref{eq:other},
+\[
+ 0.47\log(Y_*/Y)\le V_p(Y_*)-V_p(Y)\le0.42\log Y_*+E .
+\]
+Hence
+\begin{equation}\label{eq:local}
+             \log Y\ge (5/47)\log Y_*-(100/47)E .
+\end{equation}
+Put $M_0=2^{200E}$. If $Y_*\le M_0$, summing over the possible
+integer partner orders costs at most $\ceil{M_0}B_0$.
+Otherwise $\log Y_*>100E$ and
+$100(5/47-1/20)>100/47+1$. It follows from \eqref{eq:local}
+that $Y\ge(4Y_*)^{1/20}$. This is the reason for using the
+local multiple $4Y_*$ in place of $N$. The partners now have at
+most $H(1/20)$ fields.
+
+Fix such a field $Q$ and a classical partner family. If $S>s$
+are its extreme large ranks, put $L'=\log(Y_S/Y_s)$, using
+subscripts for the partner ranks here. The corresponding first
+ranks are in reverse order. Apply \eqref{eq:growth} first to
+the partners and then to the first factors to get
+\[
+ 0.47 b_0(S-s)S\log Q\le0.47 L'
+      \le V_p(Y_S)-V_p(Y_s)\le b_1 S\log Q.
+\]
+The last step uses \eqref{eq:other} for the entire order $Y_S$.
+With $D_*=\ceil{b_1/(0.47b_0)}$ the rank diameter is at most
+$D_*$. Including all partner labels, a bound for this case at
+our fixed first field and family is
+\begin{equation}\label{eq:diff}
+ X_{\rm diff}=\ceil{M_0}B_0+H(1/20)\big(T_0+6(D_*+1)\big).
+\end{equation}
+
+\subsection{Equal defining characteristics}
+For an integer $B\ge1$ put
+\[
+ J_p(B)=\max_{\substack{\ell\mid B,\ \ell\ \mathrm{prime}\\\ell\ne p}}
+                      \ord_\ell(p)
+\]
+with empty maximum zero. Thus
+$J_p(BC)=\max\{J_p(B),J_p(C)\}$. Set $\kappa=1$ for $L$ and
+$\kappa=2$ for the other classical families.
+
+\begin{lemma}\label{lem:two}
+For any classical family and $r\ge10$,
+\begin{equation}\label{eq:J}
+            f(\kappa r-6)\le J_p(A_r(p^f))\le f\kappa r .
+\end{equation}
+In fact two indices $m_i=\ord_{\ell_i}(p)$ for primes
+$\ell_i\mid A_r(p^f)$ lie in this interval with
+$0<m_1-m_2\le4f$.
+\end{lemma}
+\begin{proof}
+Table~\ref{tab:classical} gives the upper bound by replacing
+$q^j+1$ by a divisor relation with $q^{2j}-1$. For the lower
+bound use the indices in Table~\ref{tab:indices}.
+
+\begin{table}[htbp]
+\caption{Two primitive indices. For $U$, $j$ is the largest odd
+integer at most $r$.}\label{tab:indices}
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Family & $m_1/f$ & $m_2/f$\\
+\midrule
+$L$ & $r$ & $r-1$\\
+$U$ & $2j$ & $2j-4$\\
+$B,C$ & $2r$ & $2r-2$\\
+$D^+,D^-$ & $2r-2$ & $2r-4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each actual index exceeds six. By the Bang--Zsigmondy
+theorem~\cite{bang,zsig} there is an odd prime $\ell_i$ with
+$\ord_{\ell_i}(p)=m_i$, since the exceptional exponents for
+$p^m-1$ are at most six. In the unitary case an order $2fi$
+forces $p^{fi}\equiv-1\pmod\ell$, as required for the odd
+entries $j,j-2$. In either orthogonal type both indices come
+from factors before the terminal one. The primes survive central
+division since the indices exceed $2f$ and the divisors in
+Table~\ref{tab:classical} divide $q-1,q+1$ or four.
+The stated interval and gap follow from Table~\ref{tab:indices}.
+\end{proof}
+
+Now take two first ranks $R>r$ with $R-r\ge7$ and partners of
+characteristic $p$. Let $Y=N/A_r(p^f)$ be the partner at the
+\emph{smaller} first rank. Write its field as $p^e$ and use $s$
+as its parameter, including $s=1$ for an exceptional group.
+Both primitive indices of $A_R$ in Lemma~\ref{lem:two} exceed
+$f\kappa r$. Their primes divide $N$ and cannot divide $A_r$,
+so both divide $Y$. By \eqref{eq:H}, for $i=1,2$ there is an
+integer $j_i\le30s$ with $m_i\mid e j_i$. Therefore
+\begin{equation}\label{eq:gap}
+ 900es^2\ge e\,\frac{m_1}{(m_1,e)}\frac{m_2}{(m_2,e)}
+       \ge\frac{m_1m_2}{m_1-m_2}\ge\frac{fR^2}{25}.
+\end{equation}
+Indeed the lcm of the two gcds divides $e$ and their gcd divides
+$m_1-m_2$. Also $m_i\ge(2/5)fR$ and $m_1-m_2\le4f$.
+One index alone gives only $30es\ge m_1$. The small gap
+between two indices gives the quadratic bound in
+\eqref{eq:gap}.
+
+By \eqref{eq:scale} the partner thus satisfies
+\[
+ \log Y\ge\frac{\alpha}{22500\beta}\log A_R
+          \ge\frac{\alpha}{45000\beta}\log N.
+\]
+Fix $\delta_*=\alpha/(90000\beta)=1/92160000$.
+Among solutions with $Y<N^{\delta_*}$ no two first ranks can
+differ by seven or more. This gives at most $7B_0$ pairs.
+For $Y\ge N^{\delta_*}$ there are at most $H(\delta_*)$
+partner fields, independent of the first field.
+
+Fix a partner field. The small and exceptional partner labels
+cost at most $T_0$. For each remaining partner family we have
+two fixed fields and two large ranks. Since
+\[
+               J_p(N)=\max\{J_p(A_r(p^f)),J_p(Y_s(p^e))\},
+\]
+one of the ranks is restricted by \eqref{eq:J} to an interval of
+length $6/\kappa$ for its own family. Taking both possibilities
+allows at most fourteen choices of a factor, with ties harmless.
+Its complementary order has at most $B_0$ classes.
+A bound for this case is consequently
+\begin{equation}\label{eq:same}
+ X_{\rm same}=7B_0+H(\delta_*)\big(T_0+6\cdot14B_0\big).
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+With the constants of \eqref{eq:constants},
+\eqref{eq:Hfield}, Corollary~\ref{cor:fixed} and
+\eqref{eq:diff}--\eqref{eq:same}, take
+\begin{equation}\label{eq:total}
+\begin{aligned}
+ C={}& IB_0+180+1+1\\
+     &+2B_0+22H(1/2)\\
+     &+(D_{c/2}+1)B_0+H(c/2)\big(T_0+6(D_{0.47}+1)B_0\big)\\
+     &+H(1/2)\big(T_0 B_0+6(X_{\rm diff}+X_{\rm same})\big).
+\end{aligned}
+\end{equation}
+The first line covers isolated factors and all pairs drawn from
+cyclic and alternating groups. The next two lines cover prime
+and alternating partners of Lie type groups, respectively. In
+the fourth line we first choose the field of a larger Lie type
+factor, then a small or exceptional label or one of the six
+large-rank families. Equations \eqref{eq:diff} and \eqref{eq:same}
+cover all partners in the latter case. Every quantity is fixed
+before $N$ is chosen. Finally $R(1)=0$.
+\end{proof}
+
+\section{Examples and finite checks}\label{sec:examples}
+
+\subsection{Central quotients}
+Garge's identities~\cite[Theorem~4.2(3),(8) of the preprint]{garge}
+illustrate two different effects of the central divisors.
+The numerator identity for $B_3^2$ and $G_2D_4$ gives
+\[
+                   |B_3(q)|^2=|G_2(q)|\,|D_4^+(q)|
+\]
+at odd $q$, since $(2,q-1)^2=(4,q^4-1)$. Thus the three products
+formed from the two distinct classes $B_3(q),C_3(q)$ coexist
+with a fourth. On the other hand, for $r\ge3$ the numerators for
+\[
+                B_{2r-1}(q)\times B_r(q),\qquad
+                D^+_{2r}(q)\times B_{r-1}(q)
+\]
+agree, but for odd $q$ their denominators are four and eight.
+The first product then has twice the order of the second.
+In even characteristic the $B,C$ duplication disappears.
+
+\subsection{An eventual bound for factorials}
+The same argument as in Section~\ref{sec:factorial} gives at most
+three solutions of $a!b!=M$ with $5\le a\le b$ for all sufficiently
+large $M$. Indeed the largest $b$ tends to infinity along any
+sequence of representable $M$ tending to infinity, since
+$M\le(b!)^2$. For large $b$ only the long arc with $a>b/2$ can
+have three points. In this case use the entire $t$-interval
+instead of dividing it into $50$ pieces. The four-point
+determinant bound increases by a factor $50^6$ but still tends
+to zero, since $b^{-1/3}(\log b)^{17/3}$ does. Thus four points
+are impossible eventually.
+
+\subsection{Reproducible computations}
+The accompanying Python programs provide corroborative finite
+checks. No computation is needed for either theorem, and there
+is no Lean~4 formalization.
+
+The program \texttt{menu.py} enumerates every repeated numerical
+product from $\mathcal M$ through $10^{16}$. A composite factor
+is at most $10^{16}/2$, so a field size must satisfy
+$q^3-q\le10^{16}$. There are $19\,394$ distinct composite orders
+in range. Forming pairs of them gives $74\,345$ distinct products
+within the cutoff. A competing prime partner divides one of the
+known factors. For collisions involving only prime times composite
+pairs, $px=qy$ with distinct primes gives $x/q=y/p$.
+For each composite $x$ and prime divisor $q$ we record $x$ under
+the key $x/q$. Equal keys recover all such collisions. Unique
+factorization deals with products of two primes. Direct divisor
+lookup rechecks each collision. Exactly $56$ integers give two
+pairs. The only integer with three pairs is
+\[
+ \begin{aligned}
+ 1\,197\,504\,000
+  &=5\cdot239\,500\,800=60\cdot19\,958\,400\\
+  &=660\cdot1\,814\,400.
+ \end{aligned}
+\]
+These are the orders of $C_5\times\Alt_{12}$,
+$\Alt_5\times\Alt_{11}$ and $\PSL_2(11)\times\Alt_{10}$.
+
+The program \texttt{profiles.py} compares products before central
+division, writing $q=X^f$ and recording each expression as
+$X^u\prod_j(X^j-1)^{c_j}$ with signed integer exponents.
+The order of vanishing at zero recovers $u$. A primitive root of
+unity of the largest differing index detects any difference in
+the remaining exponents. With $1\le f\le6$, classical parameters
+through $14$ and the seven exceptional families available in
+characteristic at least five, the $402$ formulas yield $81\,003$
+pairs and $546$ repeated profiles. Counting the distinct $B,C$
+labels, all $30$ profiles with at least five candidate products
+before central division have the second form above.
+These formal comparisons cannot detect all numerical coincidences
+such as \eqref{eq:collision}.
+
+The programs \texttt{orders.py} and \texttt{constants.py} check
+order formulas, instances of \eqref{eq:cover} and \eqref{eq:gap},
+and rational enclosures for the numerical inequalities. A separate
+implementation in \texttt{edges.py} tests primitive parts after
+central division, factorial products through $b=500$ and all
+$1\,499\,046$ unordered pairs from a mixed sample of $1\,731$
+orders. This last sample includes all the examples in
+Section~\ref{sec:intro}. Its multiplicities describe only the
+sample.
+
+\subsection*{Disclosure of AI assistance}
+OpenAI Codex and Google Antigravity assisted with mathematical
+development, computational checks and manuscript preparation.
+The human author, Raditya Muhyidin Wijaya, takes full responsibility
+for the mathematics, code, references and conclusions.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{artinL}
+E.~Artin,
+\href{https://doi.org/10.1002/cpa.3160080302}{\emph{The orders of the linear groups}},
+Comm. Pure Appl. Math. \textbf{8} (1955), 355--365.
+
+\bibitem{artinC}
+E.~Artin,
+\href{https://doi.org/10.1002/cpa.3160080403}{\emph{The orders of the classical simple groups}},
+Comm. Pure Appl. Math. \textbf{8} (1955), 455--472.
+
+\bibitem{bang}
+A.~S. Bang,
+\href{https://www.jstor.org/stable/24539988}{\emph{Taltheoretiske Unders\o gelser}},
+Tidsskrift for Mathematik (5) \textbf{4} (1886), 70--80 and
+\href{https://www.jstor.org/stable/24540006}{130--137}.
+
+\bibitem{garge}
+S.~M. Garge,
+\href{https://doi.org/10.1007/BF02829803}{\emph{On the orders of finite semisimple groups}},
+Proc. Indian Acad. Sci. Math. Sci. \textbf{115} (2005), no.~4, 411--427.
+Preprint \emph{On the order of finite semisimple groups},
+\href{https://arxiv.org/abs/math/0409452v2}{arXiv:math/0409452},
+2004, revised 2006.
+
+\bibitem{gnp}
+S.~P. Glasby, A.~C. Niemeyer and T.~Popiel,
+\href{https://doi.org/10.1017/S0004972718000928}{\emph{On the second-largest Sylow subgroup of a finite simple group of Lie type}},
+Bull. Aust. Math. Soc. \textbf{99} (2019), no.~2, 203--211.
+\href{https://arxiv.org/abs/1712.05899v1}{arXiv:1712.05899v1}.
+
+\bibitem{klst}
+W.~Kimmerle, R.~Lyons, R.~Sandling and D.~N. Teague,
+\href{https://doi.org/10.1112/plms/s3-60.1.89}{\emph{Composition factors from the group ring and Artin's theorem on orders of simple groups}},
+Proc. London Math. Soc. (3) \textbf{60} (1990), no.~1, 89--122.
+
+\bibitem{kohl}
+S.~Kohl,
+\href{https://mathoverflow.net/a/440539}{\emph{Answer to Orders of finite 2-simple groups}},
+MathOverflow answer 440539, 9 February 2023.
+
+\bibitem{dlmf}
+National Institute of Standards and Technology,
+\href{https://dlmf.nist.gov/5.15}{\emph{Digital Library of Mathematical Functions}},
+\S5.15, Polygamma Functions, equation (5.15.1).
+
+\bibitem{pyber}
+L.~Pyber,
+\href{https://doi.org/10.2307/2946623}{\emph{Enumerating finite groups of given order}},
+Ann. of Math. (2) \textbf{137} (1993), no.~1, 203--220.
+
+\bibitem{rs}
+J.~B. Rosser and L.~Schoenfeld,
+\href{https://doi.org/10.1215/ijm/1255631807}{\emph{Approximate formulas for some functions of prime numbers}},
+Illinois J. Math. \textbf{6} (1962), no.~1, 64--94.
+
+\bibitem{sebald}
+D.~Sebald,
+\href{https://mathoverflow.net/questions/386233/orders-of-finite-2-simple-groups}{\emph{Orders of finite 2-simple groups}},
+MathOverflow question 386233, 12 March 2021.
+
+\bibitem{tv}
+H.~P. Tong-Viet,
+\href{https://doi.org/10.1007/s00605-011-0301-9}{\emph{Simple exceptional groups of Lie type are determined by their character degrees}},
+Monatsh. Math. \textbf{166} (2012), nos.~3--4, 559--577.
+\href{https://arxiv.org/abs/1102.4427}{arXiv:1102.4427}.
+
+\bibitem{wilson}
+R.~A. Wilson,
+\href{https://doi.org/10.1007/978-1-84800-988-2}{\emph{The Finite Simple Groups}},
+Grad. Texts in Math. \textbf{251}, Springer, London, 2009.
+
+\bibitem{zsig}
+K.~Zsigmondy,
+\href{https://doi.org/10.1007/BF01692444}{\emph{Zur Theorie der Potenzreste}},
+Monatsh. Math. Phys. \textbf{3} (1892), 265--284.
+
+\end{thebibliography}
+\end{document}

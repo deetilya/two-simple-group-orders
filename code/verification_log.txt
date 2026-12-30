@@ -1,0 +1,111 @@
+CPython 3.14.8 | standard library | assertions enabled
+All commands run from the package root.
+
+$ python -B code/orders.py
+exceptional (type, degree, heaviest cyclotomic degree): [('G2', 14, 2), ('F4', 52, 4), ('E6', 78, 6), ('2E6', 78, 6), ('E7', 133, 7), ('E8', 248, 8), ('3D4', 28, 4), ('2B2', 5, 2), ('2G2', 7, 2), ('2F4', 26, 4)]
+orthogonal center checks: 462, including minus type at rank 4 over F_3
+classical adjacent ranks and centers: 2220
+one-sided gcd covers and exact totient weights: 15000
+two primitive exponents, minimum degree obstruction: 320400
+factorials 5 <= a <= b <= 160, coincidences, maximum: 9 2
+coincidences with second interval length > 1: [[(22, 54), (18, 57)], [(14, 62), (7, 66)]]
+[exit 0]
+
+$ python -B code/constants.py
+PSL2 and mixed constants OK, total upper bound = 269
+digit sums, splitting at a power of two, and width estimate OK
+large arcs and inverse determinant OK, endpoint bound < 1/200
+Growth, prime-part estimates, field-count constants and threshold OK
+[exit 0]
+
+$ python -B code/menu.py
+N <= 10000000000000000 composite orders: 19394 products of two composites: 74345
+multiplicity histogram for all repeated menu products: {2: 56, 3: 1}
+first five maxima: [(1197504000, [(5, 239500800), (60, 19958400), (660, 1814400)])]
+prime swaps, factorial shift, Kohl, BC3^2 = G2 D4+ checked
+All repeated products and unordered pairs (prime first where applicable)
+2184 [(2, 1092), (13, 168)]
+2520 [(5, 504), (7, 360)]
+6840 [(2, 3420), (19, 360)]
+12240 [(3, 4080), (5, 2448)]
+60480 [(3, 20160), (168, 360)]
+103320 [(3, 34440), (41, 2520)]
+126540 [(5, 25308), (37, 3420)]
+163680 [(5, 32736), (11, 14880)]
+520884 [(7, 74412), (53, 9828)]
+718620 [(7, 102660), (59, 12180)]
+907200 [(5, 181440), (360, 2520)]
+1270080 [(7, 181440), (504, 2520)]
+1310400 [(5, 262080), (168, 7800)]
+4455360 [(17, 262080), (1092, 4080)]
+7962084 [(13, 612468), (107, 74412)]
+198132480 [(1092, 181440), (9828, 20160)]
+245101500 [(31, 7906500), (251, 976500)]
+898303884 [(43, 20890788), (347, 2588772)]
+1197504000 [(5, 239500800), (60, 19958400), (660, 1814400)]
+1977378060 [(53, 37309020), (421, 4696860)]
+7382541684 [(73, 101130708), (587, 12576732)]
+11985370980 [(83, 144402060), (661, 18132180)]
+21794572800 [(7, 3113510400), (1092, 19958400)]
+67188641340 [(127, 529044420), (1019, 65935860)]
+89443893084 [(137, 652875132), (1093, 81833388)]
+181963431084 [(163, 1116340068), (1307, 139222212)]
+227822658540 [(173, 1316893980), (1381, 164969340)]
+1879497647820 [(293, 6414667740), (2341, 802861020)]
+2282358669420 [(307, 7434393060), (2459, 928165380)]
+5492356524180 [(383, 14340356460), (3061, 1794301380)]
+9022344163284 [(433, 20836822548), (3467, 2602349052)]
+12146770429284 [(467, 26010215052), (3733, 3253889748)]
+12949089753600 [(360, 35969693760), (4159, 3113510400)]
+16350844255860 [(503, 32506648620), (4021, 4066362660)]
+22871557496484 [(547, 41812719372), (4373, 5230175508)]
+37032966040284 [(617, 60021014652), (4933, 7507189548)]
+52604873457684 [(673, 78164745108), (5387, 9765151932)]
+53687445396684 [(677, 79301987292), (5413, 9918242268)]
+62768369664000 [(20160, 3113510400), (262080, 239500800)]
+103147823981484 [(797, 129420105372), (6373, 16185128508)]
+109844646912000 [(168, 653837184000), (2520, 43589145600)]
+135709026380484 [(853, 159096162228), (6827, 19878281292)]
+177843714048000 [(17, 10461394944000), (4080, 43589145600)]
+269274569100300 [(1013, 265818923100), (8101, 33239670300)]
+357772977411900 [(1087, 329137973700), (8699, 41128058100)]
+365735856346884 [(1093, 334616519988), (8747, 41812719372)]
+746394514762884 [(1307, 571074609612), (10453, 71404813428)]
+1452179400793884 [(1543, 941140246788), (12347, 117613946772)]
+1488028134504060 [(1553, 958163641020), (12421, 119799382860)]
+1544641522408380 [(1567, 985731667140), (12539, 123186978420)]
+1706080036264884 [(1607, 1061655280812), (12853, 132737885028)]
+1837114330203084 [(1637, 1122244551132), (13093, 140312711388)]
+3175679962764684 [(1877, 1691891296092), (15013, 211528672668)]
+4239413375138580 [(2017, 2101841038740), (16139, 262681292220)]
+6758191718161284 [(2267, 2981116770252), (18133, 372701247348)]
+6830032011818940 [(2273, 3004853502780), (18181, 375668665740)]
+9632671023048684 [(2477, 3888845790492), (19813, 486179327868)]
+[exit 0]
+
+$ python -B code/profiles.py
+field powers 1..6, classical parameters through 14, 7 exceptional families
+base order formulas 402 pairs 81003 repeated raw profiles 546
+maximum labels per raw profile, ignoring denominator constraints: 6
+all 30 raw scores >=5 have the two-pair form BC(2r-1)*BC(r) vs D+(2r)*BC(r-1)
+p 5 repeated centered 174 max classes in repeated profiles 4 example [('BC3^1', 'BC3^1', 3), ('G2^1', 'D+4^1', 1)]
+p 7 repeated centered 178 max classes in repeated profiles 4 example [('BC3^1', 'BC3^1', 3), ('G2^1', 'D+4^1', 1)]
+p 11 repeated centered 183 max classes in repeated profiles 4 example [('BC3^1', 'BC3^1', 3), ('G2^1', 'D+4^1', 1)]
+p 13 repeated centered 175 max classes in repeated profiles 4 example [('BC3^1', 'BC3^1', 3), ('G2^1', 'D+4^1', 1)]
+p 17 repeated centered 175 max classes in repeated profiles 4 example [('BC3^1', 'BC3^1', 3), ('G2^1', 'D+4^1', 1)]
+p 19 repeated centered 173 max classes in repeated profiles 4 example [('BC3^1', 'BC3^1', 3), ('G2^1', 'D+4^1', 1)]
+p 23 repeated centered 182 max classes in repeated profiles 4 example [('BC3^1', 'BC3^1', 3), ('G2^1', 'D+4^1', 1)]
+p 29 repeated centered 172 max classes in repeated profiles 4 example [('BC3^1', 'BC3^1', 3), ('G2^1', 'D+4^1', 1)]
+p 31 repeated centered 175 max classes in repeated profiles 4 example [('BC3^1', 'BC3^1', 3), ('G2^1', 'D+4^1', 1)]
+[exit 0]
+
+$ python -B code/edges.py
+PSL2 exact triple LCM tests 38850 foreign v2 up to 13 foreign v3 up to 8 primes forced into N 78 eligible among them [2]
+primitive parts in simple quotients 800 all found, tested 8 exceptional (p,m) cases
+full common-prime support tests 250 strictly stronger than gcd 185
+factorial grid b <= 500, equalities by right length [(1, 17), (3, 1), (4, 1)] plus 29 constructed tests
+first mixed-dimension PSL collision in the grid (307982787840000000, [(6065280, 50778000000), (42456960, 7254000000)])
+orders 1731 PSL2 orders 1075 unordered pairs 1499046 PSL2 x PSL2 max 1 repeated order-pair histogram [(2, 457), (3, 5)]
+PSLd orders 1181 PSLd x PSLd max 2 alt x PSL2 max 2 at least one prime max 2
+selected cross-family witnesses [(2184, [(2, 1092), (13, 168)]), (5283532800, [(5, 1056706560), (20160, 262080), (29120, 181440)]), (3657830400, [(2520, 1451520), (6048, 604800), (20160, 181440)]), (28742418432000, [(7, 4106059776000), (20160, 1425715200), (29120, 987033600)])]
+[exit 0]
